@@ -1,43 +1,7 @@
-const toggle = document.querySelector('.menu-toggle');
-const nav = document.querySelector('.main-nav');
-if (toggle && nav) {
-  toggle.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', String(open));
-  });
-  nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-    nav.classList.remove('open');
-    toggle.setAttribute('aria-expanded', 'false');
-  }));
-}
-const filters = document.querySelectorAll('.filter');
-const cards = document.querySelectorAll('.product-card');
-function setFilter(category) {
-  filters.forEach(button => button.classList.toggle('active', button.dataset.filter === category));
-  cards.forEach(card => card.hidden = category !== 'All' && card.dataset.category !== category);
-}
-filters.forEach(button => button.addEventListener('click', () => setFilter(button.dataset.filter)));
-document.querySelectorAll('.category-tile').forEach(tile => tile.addEventListener('click', () => {
-  const category = tile.dataset.filter;
-  setFilter(category);
-}));
-document.getElementById('year').textContent = new Date().getFullYear();
-
-// Simple English/Bangla language switch for the marked homepage content.
-const langButton = document.querySelector('.lang-toggle');
-let currentLanguage = 'en';
-function applyLanguage(language) {
-  currentLanguage = language;
-  document.documentElement.lang = language;
-  document.querySelectorAll('[data-en][data-bn]').forEach(el => {
-    const value = el.dataset[language];
-    if (el.tagName === 'H1' || el.tagName === 'H2') {
-      const parts = value.split('|');
-      el.innerHTML = parts.length === 2 ? `${parts[0]}<br><em>${parts[1]}</em>` : value;
-    } else {
-      el.textContent = value;
-    }
-  });
-  if (langButton) langButton.textContent = language === 'en' ? 'বাংলা' : 'English';
-}
-if (langButton) langButton.addEventListener('click', () => applyLanguage(currentLanguage === 'en' ? 'bn' : 'en'));
+const $=s=>document.querySelector(s);const nav=$('.nav'),menu=$('.menu');menu?.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu?.setAttribute('aria-expanded','false')}));
+$('#year').textContent=new Date().getFullYear();
+const saved=localStorage.getItem('bpg-theme');if(saved==='dark')document.documentElement.dataset.theme='dark';$('#theme')?.addEventListener('click',()=>{const dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';localStorage.setItem('bpg-theme',dark?'dark':'light')});
+function search(){const q=$('#search').value.trim().toLowerCase();let count=0;document.querySelectorAll('.searchable').forEach(el=>{const hit=!q||(el.innerText+' '+(el.dataset.terms||'')).toLowerCase().includes(q);el.classList.toggle('hidden-result',!hit);if(hit)count++});if(q&&count===0)alert('No matching topics found. Try a broader search.');}
+$('#searchBtn')?.addEventListener('click',search);$('#search')?.addEventListener('keydown',e=>{if(e.key==='Enter')search()});
+$('#contactForm')?.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.currentTarget);const subject=encodeURIComponent('BrightPick Guide enquiry');const body=encodeURIComponent(`Name: ${f.get('name')}\nEmail: ${f.get('email')}\n\n${f.get('message')}`);location.href=`mailto:brightpickguide@gmail.com?subject=${subject}&body=${body}`});
+$('#lang')?.addEventListener('click',()=>alert('বাংলা সংস্করণ প্রস্তুত করা হচ্ছে। The full Bangla translation will be added in a future update.'));
